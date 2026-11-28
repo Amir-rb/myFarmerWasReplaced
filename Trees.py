@@ -57,15 +57,7 @@ while True:
 		for j in range(world_size):
 			
 			entity = get_entity_type()
-			
-			# if not entity:
-			# 	plant(Entities.Grass)
-		
 			plant_cell(entity)
-
-			# Water() #water grounds
-		
-		
 			move(North)
-		
+	
 		move(East)

@@ -50,15 +50,13 @@ while True:
 				# Water() # water if can
 				plant(Entities.Pumpkin)
 				list.append((x, y))
-		
-		_unsuccess_grown = list
-		check_again = list
-
+				check_again = list
+				_unsuccess_grown = list
 
 		#check again if for some reason it is not over the last remaining dead pumpkin
-		for x, y in check_again:
-			move_to(x,y)
-			plant(Entities.Pumpkin)
+		# for x, y in check_again:
+		# 	move_to(x,y)
+		# 	plant(Entities.Pumpkin)
 
 		#check list empty and entity type is pumpkin
 		if (not _unsuccess_grown) and (can_harvest()):
