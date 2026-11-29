@@ -50,8 +50,9 @@ while True:
 				# Water() # water if can
 				plant(Entities.Pumpkin)
 				list.append((x, y))
-				check_again = list
-				_unsuccess_grown = list
+
+			check_again = list
+			_unsuccess_grown = list
 
 		#check again if for some reason it is not over the last remaining dead pumpkin
 		# for x, y in check_again:
