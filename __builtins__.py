@@ -578,7 +578,7 @@ def get_tick_count() -> float:
 def trade(item: Item, n: Optional[float] = None) -> bool:
     """
     Tries to buy the specified `item`.
-     If the `item` cannot be bought or you don't have the required resources it simply does nothing.
+    If the `item` cannot be bought or you don't have the required resources it simply does nothing.
 
     overloads:
     `trade(item)`: Buy the `item` once.
