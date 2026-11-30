@@ -47,7 +47,7 @@ while True:
 	
 	#plant sunflowers  
 	for row in range(_world_size): #full field once
-		if not spawn_drone(Plant_row):
+		if not spawn_drone(Plant_row): # pyright: ignore[reportUndefinedVariable]
 			Plant_row() # thanos, fine ill do it my self
 		move(East)
 

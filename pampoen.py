@@ -36,7 +36,7 @@ def Water():
 while True:
 	#pass through everything to plant then scan
 	for i in range(get_world_size()): # 1 full pass
-		if not spawn_drone(do_row):
+		if not spawn_drone(do_row): # pyright: ignore[reportUndefinedVariable]
 			do_row()
 		move(East)
 

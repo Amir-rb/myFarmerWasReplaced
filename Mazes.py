@@ -14,7 +14,7 @@ Create_Maze()
 
 #check if can move in direction
 def valid_move(arr):
-	if not can_move(arr):
+	if not can_move(arr): # pyright: ignore[reportUndefinedVariable]
 		return False
 
 	return True

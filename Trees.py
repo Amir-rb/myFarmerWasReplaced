@@ -45,7 +45,7 @@ def row():
 
 		if get_ground_type() == Grounds.Grassland:
 			till()
-			if not spawn_drone(plant_row):
+			if not spawn_drone(plant_row): # pyright: ignore[reportUndefinedVariable]
 				plant_row()
 
 		entity = get_entity_type()
@@ -67,7 +67,7 @@ while True:
 
 	for i in range(world_size):
 		
-		if not spawn_drone(row):
+		if not spawn_drone(row): # pyright: ignore[reportUndefinedVariable]
 			row()
 
 		move(East)
