@@ -5,7 +5,13 @@ clear()
 
 def plant_row():
 	for x in range(world_size):
-		plant_cell(Entities.Grass)
+		if get_ground_type() != Grounds.Soil:
+			till()
+
+		if get_water() < 0.25:
+			Water()
+
+		plant_cell(Entities.Carrot)
 		move(East)
 
 while True:
