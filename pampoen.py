@@ -1,6 +1,6 @@
 from Movement import move_to
 
-# clear()
+clear()
 move_to(0,0)
 
 #variables

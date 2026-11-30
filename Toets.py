@@ -1,10 +1,28 @@
-# do random stuff here
-from Movement import *
 from Helper import *
-from __builtins__ import *
+from Movement import *
 
 
-move_to(0,0)
+clear()
 
-substance = world_size * 2**(num_unlocked(Unlocks.Mazes) - 1)
-use_item(Items.Weird_Substance, substance)
+def plant_row():
+	for y in range(world_size):
+		if get_ground_type() != Grounds.Soil:
+			till()
+			
+		
+		if not get_entity_type() or get_entity_type() != Entities.Cactus:
+			plant_cell(Entities.Cactus)
+			
+		move(North)
+
+# main while area
+#first planting 
+
+for x in range(world_size):
+	if num_drones() != max_drones():
+		spawn_drone(plant_row)
+	move(East)
+
+	if x == 31:
+		move_to((world_size - 1), 0)
+		spawn_drone(plant_row)
