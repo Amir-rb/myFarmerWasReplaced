@@ -16,6 +16,8 @@ def plant_row():
 
 while True:
 	for y in range(world_size):
-		spawn_drone(plant_row)
+		if not spawn_drone(plant_row):
+			plant_row()
+		
 		move(North)
 

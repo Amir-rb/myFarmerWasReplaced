@@ -45,19 +45,20 @@ while True:
 
 	
 	#plant sunflowers  
-	for row in range(_world_size * 1): #full field once
-		Plant_row()
+	for row in range(_world_size): #full field once
+		if not spawn_drone(Plant_row):
+			Plant_row() # thanos, fine ill do it my self
 		move(East)
 
 	# wait for everything to grow
-	wait(1)
+	# wait(1)
 
 	# move through from most to least
-	for key in range(8, -1, -1):
-		list = _entity_dic[key]
+	# for key in range(8, -1, -1):
+	#     list = _entity_dic[key]
 	
-		for (x,y) in  list:
-			move_to(x, y)
-			harvest()
+	#     for (x,y) in  list:
+	#         move_to(x, y)
+	#         harvest()
 
 	move_to(0,0)

@@ -8,10 +8,10 @@ def plant_cell(arr):
 	plant(arr)
 
 def harvest_cell(arr):
-    if can_harvest():
-        harvest()
-        plant(arr)
-        Water()
+	if can_harvest():
+		harvest()
+		plant(arr)
+		Water()
 
 def is_even(n):
 	return n % 2 == 0

@@ -19,10 +19,10 @@ def plant_row():
 #first planting 
 
 for x in range(world_size):
-	if num_drones() != max_drones():
-		spawn_drone(plant_row)
+	if num_drones() != max_drones(): # pyright: ignore[reportUndefinedVariable]
+		spawn_drone(plant_row)# pyright: ignore[reportUndefinedVariable]
 	move(East)
 
 	if x == 31:
 		move_to((world_size - 1), 0)
-		spawn_drone(plant_row)
+		spawn_drone(plant_row)# pyright: ignore[reportUndefinedVariable]

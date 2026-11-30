@@ -45,7 +45,8 @@ def row():
 
 		if get_ground_type() == Grounds.Grassland:
 			till()
-			spawn_drone(plant_row)
+			if not spawn_drone(plant_row):
+				plant_row()
 
 		entity = get_entity_type()
 		harvest_cell(entity)
@@ -55,7 +56,8 @@ def row():
 
 #first pass and plant
 for i in range(world_size):
-	spawn_drone(plant_row)# type: ignore
+	if not spawn_drone(plant_row): # type: ignore
+		plant_row()
 	move(East)
 
 
@@ -65,5 +67,7 @@ while True:
 
 	for i in range(world_size):
 		
-		spawn_drone(row)
+		if not spawn_drone(row):
+			row()
+
 		move(East)

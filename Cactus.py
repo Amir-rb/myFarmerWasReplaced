@@ -69,7 +69,7 @@ def sort_StoN(a):
 while True:
 	for x in range(world_size):
 		
-		if not spawn_drone(plant_row):
+		if not spawn_drone(plant_row): # pyright: ignore[reportUndefinedVariable]
 			plant_row()
 
 		move(East)
@@ -77,20 +77,20 @@ while True:
 	move_to(0,0)
 	#sort row West => East
 	for a in range(world_size):
-		if not spawn_drone(sort_WtoE, a):
+		if not spawn_drone(sort_WtoE, a): # pyright: ignore[reportUndefinedVariable]
 			sort_WtoE(a)
 		move(North)
 		
 	move_to(0,0)
 
 	while (True):
-		if num_drones() == 1:
+		if num_drones() == 1: # pyright: ignore[reportUndefinedVariable]
 			break
 		wait(4)
 	
 	#sort South => north
 	for a in range(world_size):
-		if not spawn_drone(sort_StoN, a):
+		if not spawn_drone(sort_StoN, a): # pyright: ignore[reportUndefinedVariable]
 			sort_StoN(a)
 		move(East)
 
@@ -100,6 +100,6 @@ while True:
 	while (True):
 		
 		wait(5)
-		if num_drones() == 1:
+		if num_drones() == 1: # pyright: ignore[reportUndefinedVariable]
 			harvest()
 			break

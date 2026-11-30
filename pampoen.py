@@ -1,4 +1,5 @@
 from Movement import move_to
+from Helper import *
 
 clear()
 move_to(0,0)
@@ -34,7 +35,12 @@ def Water():
 
 while True:
 	#pass through everything to plant then scan
-	for i in range(get_world_size() * 2): # 2 full passes
+	for i in range(get_world_size()): # 1 full pass
+		if not spawn_drone(do_row):
+			do_row()
+		move(East)
+
+	for i in range(world_size):
 		do_row()
 		move(East)
 
