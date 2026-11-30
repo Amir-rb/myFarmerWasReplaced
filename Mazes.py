@@ -1,42 +1,43 @@
 # do random stuff here
 from Movement import *
 from Helper import *
+from Create import *
+from __builtins__ import *
+
 
 #vars
-dic = ["North", "East", "South", "West"]
+dic = [North, East, South, West]
 index = 0
 
-# move_to(0,0)
-
-# # for x in range(world_size):
-# #     for y in range(world_size):
-# #         plant_cell(Entities.Bush)
-# #         move(North)
-# #     move(East)
-	
-# move_to(0,0)
-
-# substance = world_size * 2**(num_unlocked(Unlocks.Mazes) - 1)
-# use_item(Items.Weird_Substance, substance)
+# Create_Maze()
 
 #check if can move in direction
 def valid_move(arr):
-	if not can_move(dic[arr]):
+	if not can_move(arr):
 		return False
 
 	return True
 
-# solution Turn left
-index = (index - 1) % 4
+# main program
 
-# print(valid_move(index))
+while (True):
+	
+	if get_entity_type() == Entities.Treasure:
+		harvest()
+		Create_Maze()
+	
+	if valid_move(dic[(index - 1) % 4]): 	#left
+		index = (index - 1) % 4
+		move(dic[index])
 
-# move(dic[index])
+	elif valid_move(dic[(index) % 4]): # straight
+		index = (index) % 4
+		move(dic[index])
 
-# go straight
-index = 0
-# move(dic[index])
+	elif valid_move(dic[(index + 1) % 4]): #right
+		index = (index + 1) % 4
+		move(dic[index])
 
-move(North)
-
-print(can_move(West))
+	elif valid_move(dic[(index + 2) % 4]): #back
+		index = (index + 2) % 4
+		move(dic[index])
