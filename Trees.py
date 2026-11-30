@@ -3,6 +3,7 @@
 from Movement import move_to
 from Helper import *
 
+clear()
 #variables
 world_size = get_world_size()
 
@@ -14,7 +15,7 @@ else:
 
 
 #functions
-def plant_row(arr1, arr2):
+def plant_row():
 	x = get_pos_x()
 	
 	for i in range(world_size):
@@ -25,27 +26,36 @@ def plant_row(arr1, arr2):
 		
 		if is_even(x) == 0:
 			if is_even(y) == 0:
-				plant_cell(arr1)
+				plant_cell(Entities.Tree)
 				
 			else:
-				plant_cell(arr2)
+				plant_cell(Entities.Bush)
 				
 		elif is_even(x) != 0:
 			if is_even(y) != 0:
-				plant_cell(arr1)
+				plant_cell(Entities.Tree)
 			else:
-				plant_cell(arr2)
+				plant_cell(Entities.Bush)
 	
 	
 		move(North)
 
+def row():
+	for j in range(world_size):	
 
+		if get_ground_type() == Grounds.Grassland:
+			till()
+			spawn_drone(plant_row)
+
+		entity = get_entity_type()
+		harvest_cell(entity)
+		move(North)
 
 
 
 #first pass and plant
 for i in range(world_size):
-	plant_row(Entities.Tree, Entities.Bush)
+	spawn_drone(plant_row)# type: ignore
 	move(East)
 
 
@@ -54,10 +64,6 @@ while True:
 	move_to(0,0)
 
 	for i in range(world_size):
-		for j in range(world_size):
-			
-			entity = get_entity_type()
-			plant_cell(entity)
-			move(North)
-	
+		
+		spawn_drone(row)
 		move(East)

@@ -9,7 +9,7 @@ from __builtins__ import *
 dic = [North, East, South, West]
 index = 0
 
-# Create_Maze()
+Create_Maze()
 
 #check if can move in direction
 def valid_move(arr):
