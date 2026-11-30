@@ -21,7 +21,8 @@ def Plant_row():
 		if get_ground_type() != Grounds.Soil:
 			till()
 		
-		use_item(Items.Water)
+		if get_water() <= 0.25:
+			Water()
 		plant_cell(Entities.Sunflower)
 
 		#get entity value aka num petals and cords

@@ -1,28 +1,19 @@
-from Movement import *
 from Helper import *
-from Create import *
+from Movement import *
 
-
-clear()
 move_to(0,0)
-for x in range(world_size):
-	for y in range(world_size):
-		plant_cell(Entities.Bush)
-		move(North)
-	move(East)
-	
-move_to(0,0)
+#vars
+world_size = get_world_size()
 
-while (True):
+def plant_row():
 	for x in range(world_size):
-		for y in range(world_size):
-			entity = get_entity_type()
-			harvest()
-			plant(entity)
-		
-			use_item(Items.Fertilizer)
-		
-		
-			move(North)
-		
+		plant_cell(Entities.Bush)
+		use_item(Items.Fertilizer)
 		move(East)
+
+while True:
+	for y in range(world_size):
+		if not spawn_drone(plant_row):
+			plant_row()
+		
+		move(North)
